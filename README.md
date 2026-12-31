@@ -63,13 +63,13 @@ Follow these simple steps to view the project locally:
 
 1. **Clone the Repository:**
 ```bash
-  git clone https://github.com/iqbolshoh/frontend-ecommerce-website.git
+  git clone https://github.com/iqbolshoh/html-ecommerce-website.git
 ```
 Navigate to the Directory:
 
 Bash
 ```bash
-  cd frontend-ecommerce-website
+  cd html-ecommerce-website
 ```
 
 ## 🖥 Technologies Used
