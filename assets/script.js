@@ -11,18 +11,18 @@ const products = [
         id: 1,
         name: 'Nike Air Max Pro',
         category: "Men's Running Shoes",
-        price: 120,
-        originalPrice: 150,
+        price: 1540000,
+        originalPrice: 1920000,
         rating: 4.5,
         image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
-        badge: { text: '-20%', color: 'bg-red-500' },
+        badge: null, // discount badge is computed from the prices
         isNew: false,
     },
     {
         id: 2,
         name: 'Apple Watch Series 8',
         category: 'Smart Electronics',
-        price: 399,
+        price: 5110000,
         originalPrice: null,
         rating: 5.0,
         image: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
@@ -33,7 +33,7 @@ const products = [
         id: 3,
         name: 'Sony Wireless Headphones',
         category: 'Audio Accessories',
-        price: 89.99,
+        price: 1150000,
         originalPrice: null,
         rating: 4.0,
         image: 'https://images.unsplash.com/photo-1583394838336-acd977736f90?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
@@ -44,7 +44,7 @@ const products = [
         id: 4,
         name: 'Premium Leather Handbag',
         category: "Women's Fashion",
-        price: 145,
+        price: 1860000,
         originalPrice: null,
         rating: 4.8,
         image: 'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
@@ -55,18 +55,18 @@ const products = [
         id: 5,
         name: 'Samsung Galaxy Buds Pro',
         category: 'Audio Accessories',
-        price: 149,
-        originalPrice: 199,
+        price: 1910000,
+        originalPrice: 2550000,
         rating: 4.6,
-        image: 'https://images.unsplash.com/photo-1590658268037-6bf12f032f0f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
-        badge: { text: '-25%', color: 'bg-red-500' },
+        image: 'https://images.unsplash.com/photo-1606220588913-b3aacb4d2f46?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
+        badge: null, // discount badge is computed from the prices
         isNew: false,
     },
     {
         id: 6,
         name: 'Classic Denim Jacket',
         category: "Men's Fashion",
-        price: 89,
+        price: 1140000,
         originalPrice: null,
         rating: 4.3,
         image: 'https://images.unsplash.com/photo-1576995853123-5a10305d93c0?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
@@ -77,30 +77,64 @@ const products = [
         id: 7,
         name: 'Minimalist Desk Lamp',
         category: 'Home Decor',
-        price: 65,
-        originalPrice: 85,
+        price: 830000,
+        originalPrice: 1090000,
         rating: 4.7,
-        image: 'https://images.unsplash.com/photo-1507473885765-e6ed057ab6fe?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
-        badge: { text: '-23%', color: 'bg-red-500' },
+        image: 'https://images.unsplash.com/photo-1517991104123-1d56a6e81ed9?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
+        badge: null, // discount badge is computed from the prices
         isNew: false,
     },
     {
         id: 8,
         name: 'Fitness Tracker Pro',
         category: 'Smart Electronics',
-        price: 199,
-        originalPrice: 249,
+        price: 2550000,
+        originalPrice: 3190000,
         rating: 4.4,
         image: 'https://images.unsplash.com/photo-1575311373937-040b8e1fd5b6?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
-        badge: { text: '-20%', color: 'bg-red-500' },
+        badge: null, // discount badge is computed from the prices
         isNew: false,
     },
 ];
 
+// Prices are whole so'm
+function formatPrice(amount) {
+    return String(amount).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + " so'm";
+}
+
+// Discount badge text follows the real prices
+function getBadge(product) {
+    if (product.originalPrice) {
+        const percent = Math.round((1 - product.price / product.originalPrice) * 100);
+        return { text: `-${percent}%`, color: 'bg-red-500' };
+    }
+    return product.badge;
+}
+
+// Cart and wishlist survive a reload
+function loadIds(key) {
+    try {
+        const ids = JSON.parse(localStorage.getItem(key));
+        return Array.isArray(ids) ? ids.filter(id => products.some(p => p.id === id)) : [];
+    } catch (e) {
+        return [];
+    }
+}
+
+function saveIds(key, ids) {
+    try {
+        localStorage.setItem(key, JSON.stringify(ids));
+    } catch (e) {
+        // storage may be disabled; the counters still work for this visit
+    }
+}
+
 // State
-let cart = [];
-let wishlist = [];
+let cart = loadIds('cart');
+let wishlist = loadIds('wishlist');
 let currentProductIndex = 0;
+let searchQuery = '';
+let notificationTimer = null;
 const productsPerPage = 4;
 
 // DOM Elements
@@ -117,13 +151,29 @@ const themeIcon = document.getElementById('themeIcon');
 const mobileMenuBtn = document.getElementById('mobileMenuBtn');
 const mobileMenu = document.getElementById('mobileMenu');
 
+// Products matching the search box
+function getFilteredProducts() {
+    const query = searchQuery.trim().toLowerCase();
+    if (!query) return products;
+    return products.filter(p => (p.name + ' ' + p.category).toLowerCase().includes(query));
+}
+
 // Render Products
 function renderProducts() {
+    const list = getFilteredProducts();
     const startIndex = currentProductIndex;
-    const endIndex = Math.min(startIndex + productsPerPage, products.length);
-    const visibleProducts = products.slice(startIndex, endIndex);
+    const endIndex = Math.min(startIndex + productsPerPage, list.length);
+    const visibleProducts = list.slice(startIndex, endIndex);
 
-    productsGrid.innerHTML = visibleProducts.map(product => createProductCard(product)).join('');
+    if (visibleProducts.length === 0) {
+        const safeQuery = searchQuery.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+        productsGrid.innerHTML = `<p class="col-span-full text-center text-slate-500 dark:text-slate-400 py-16">No products found for "<strong>${safeQuery}</strong>".</p>`;
+    } else {
+        productsGrid.innerHTML = visibleProducts.map(product => createProductCard(product)).join('');
+    }
+
+    prevBtn.disabled = startIndex === 0;
+    nextBtn.disabled = endIndex >= list.length;
 
     // Re-attach event listeners
     attachProductListeners();
@@ -133,14 +183,15 @@ function renderProducts() {
 function createProductCard(product) {
     const stars = getStarRating(product.rating);
     const isWishlisted = wishlist.includes(product.id);
+    const badge = getBadge(product);
 
     return `
         <div class="product-card bg-white dark:bg-dark-card rounded-2xl border border-slate-100 dark:border-slate-800 overflow-hidden group" data-product-id="${product.id}">
             <div class="product-image-wrapper relative aspect-square bg-slate-100 dark:bg-slate-800">
-                ${product.badge ? `<span class="absolute top-4 left-4 z-10 ${product.badge.color} text-white text-xs font-bold px-3 py-1.5 rounded-lg">${product.badge.text}</span>` : ''}
+                ${badge ? `<span class="absolute top-4 left-4 z-10 ${badge.color} text-white text-xs font-bold px-3 py-1.5 rounded-lg">${badge.text}</span>` : ''}
                 
                 <button class="wishlist-btn absolute top-4 right-4 z-10 w-10 h-10 bg-white/90 dark:bg-slate-700/90 backdrop-blur-sm rounded-xl flex items-center justify-center shadow-lg hover:scale-110 transition-all duration-300 ${isWishlisted ? 'active' : ''}"
-                        data-product-id="${product.id}">
+                        data-product-id="${product.id}" aria-label="Add ${product.name} to wishlist">
                     <i class="${isWishlisted ? 'fa-solid' : 'fa-regular'} fa-heart text-lg"></i>
                 </button>
                 
@@ -166,11 +217,9 @@ function createProductCard(product) {
                 <h3 class="font-semibold text-slate-900 dark:text-white mb-1 truncate group-hover:text-primary transition-colors">${product.name}</h3>
                 <p class="text-slate-500 dark:text-slate-400 text-xs mb-4">${product.category}</p>
                 
-                <div class="flex items-center justify-between">
-                    <div>
-                        <span class="text-lg font-bold text-slate-900 dark:text-white">$${product.price.toFixed(2)}</span>
-                        ${product.originalPrice ? `<span class="text-sm text-slate-400 line-through ml-2">$${product.originalPrice.toFixed(2)}</span>` : ''}
-                    </div>
+                <div class="flex flex-col">
+                    <span class="text-lg font-bold text-slate-900 dark:text-white whitespace-nowrap">${formatPrice(product.price)}</span>
+                    ${product.originalPrice ? `<span class="text-sm text-slate-400 line-through whitespace-nowrap">${formatPrice(product.originalPrice)}</span>` : ''}
                 </div>
             </div>
         </div>
@@ -218,6 +267,7 @@ function attachProductListeners() {
 // Add to Cart
 function addToCart(productId, productName) {
     cart.push(productId);
+    saveIds('cart', cart);
     updateCartCount();
     showNotification(productName);
 }
@@ -227,16 +277,23 @@ function updateCartCount() {
     cartCountEl.textContent = cart.length;
 }
 
-// Show Notification
+// Show Notification (works for every add, not only the first one)
+function hideNotification() {
+    cartNotification.classList.remove('is-visible');
+}
+
 function showNotification(productName) {
     notificationProduct.textContent = productName;
-    cartNotification.classList.remove('translate-x-full');
-    cartNotification.classList.add('cart-notification');
+    cartNotification.classList.add('is-visible');
 
-    setTimeout(() => {
-        cartNotification.classList.add('translate-x-full');
-    }, 3000);
+    clearTimeout(notificationTimer);
+    notificationTimer = setTimeout(hideNotification, 3000);
 }
+
+document.getElementById('closeNotification').addEventListener('click', () => {
+    clearTimeout(notificationTimer);
+    hideNotification();
+});
 
 // Toggle Wishlist
 function toggleWishlist(productId, button) {
@@ -250,6 +307,7 @@ function toggleWishlist(productId, button) {
         button.classList.add('active');
         button.querySelector('i').classList.replace('fa-regular', 'fa-solid');
     }
+    saveIds('wishlist', wishlist);
     updateWishlistCount();
 }
 
@@ -267,7 +325,7 @@ prevBtn.addEventListener('click', () => {
 });
 
 nextBtn.addEventListener('click', () => {
-    if (currentProductIndex + productsPerPage < products.length) {
+    if (currentProductIndex + productsPerPage < getFilteredProducts().length) {
         currentProductIndex += productsPerPage;
         renderProducts();
     }
@@ -295,9 +353,42 @@ themeToggleBtn.addEventListener('click', () => {
     localStorage.setItem('theme', isDark ? 'dark' : 'light');
 });
 
+// Search (desktop box and the one in the mobile menu)
+const searchInputs = document.querySelectorAll('.product-search');
+searchInputs.forEach(input => {
+    input.addEventListener('input', () => {
+        searchQuery = input.value;
+        searchInputs.forEach(other => { if (other !== input) other.value = input.value; });
+        currentProductIndex = 0;
+        renderProducts();
+    });
+    input.addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            mobileMenu.classList.add('hidden');
+            document.getElementById('featured').scrollIntoView({ behavior: 'smooth' });
+        }
+    });
+});
+
 // Mobile Menu
 mobileMenuBtn.addEventListener('click', () => {
     mobileMenu.classList.toggle('hidden');
+});
+
+document.getElementById('mobileSearchBtn').addEventListener('click', () => {
+    mobileMenu.classList.remove('hidden');
+    document.getElementById('mobileSearch').focus();
+});
+
+// Newsletter: show a thank-you message instead of reloading the page
+const newsletterForm = document.getElementById('newsletterForm');
+newsletterForm.addEventListener('submit', e => {
+    e.preventDefault();
+    const message = document.getElementById('newsletterMessage');
+    message.textContent = 'Thank you! You are subscribed.';
+    message.classList.remove('hidden');
+    newsletterForm.reset();
 });
 
 mobileMenu.querySelectorAll('a').forEach(link => {
@@ -353,5 +444,7 @@ function startCountdown() {
 }
 
 // Initialize
+updateCartCount();
+updateWishlistCount();
 renderProducts();
 startCountdown();

@@ -90,21 +90,19 @@ body {
     }
 }
 
-/* Cart Notification */
-.cart-notification {
-    animation: slideInRight 0.5s ease-out, slideOutRight 0.5s ease-in 2.5s forwards;
+/* Cart Notification: fully off screen until shown */
+.cart-toast {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(calc(100% + 2rem));
+    transition: transform 0.35s ease, opacity 0.35s ease, visibility 0s linear 0.35s;
 }
 
-@keyframes slideOutRight {
-    from {
-        transform: translateX(0);
-        opacity: 1;
-    }
-
-    to {
-        transform: translateX(100%);
-        opacity: 0;
-    }
+.cart-toast.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
+    transition: transform 0.35s ease, opacity 0.35s ease, visibility 0s;
 }
 
 /* Badge Pulse */
