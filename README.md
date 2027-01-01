@@ -1,155 +1,140 @@
-# 🛒 ShopNova - Premium E-Commerce Website
+# 🛒 ShopNova – Premium E-Commerce Website
 
-Welcome to the **ShopNova E-Commerce** project — a highly modern, responsive, and visually stunning online store interface designed to deliver an engaging and seamless shopping experience. 
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![License: MIT](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
 
-This project showcases advanced e-commerce design patterns, beautiful product displays, interactive features, and user-friendly navigation with a strong focus on performance.
+A modern, responsive **online store front page** built with HTML, Tailwind CSS (CDN) and vanilla JavaScript. It has a hero banner, category tiles, a sale countdown, a product grid with cart and wishlist counters, customer reviews, a newsletter form and a dark mode. No build step and no backend: open `index.html` and it runs.
 
----
+## 📑 Table of Contents
 
-## 🖼️ Previews
+- [✨ Features](#-features)
+- [📸 Screenshots](#-screenshots)
+- [🕹 How to Use](#-how-to-use)
+- [🚀 Getting Started](#-getting-started)
+- [🗂 Structure](#-structure)
+- [🛠 Tech Stack](#-tech-stack)
+- [🤝 Contributing](#-contributing)
+- [📄 License](#-license)
+- [📬 Connect with Me](#-connect-with-me)
 
-Here is a glimpse of the modern interface and sleek design components:
+## ✨ Features
 
-### 📂 Categories Section
-![Categories Preview](./images/preview.png)
+- 🦸 **Hero banner** with a gradient headline, two call-to-action buttons, store stats and floating "Free Delivery" / "Secure Payment" cards.
+- 🗂 **Shop by Category:** four photo tiles (Fashion, Electronics, Home Decor, Accessories) with a zoom on hover.
+- ⏰ **Summer Sale banner** with a live days / hours / minutes / seconds countdown.
+- 🛍 **Featured Products:** eight products rendered from a JavaScript array, four at a time, with previous / next buttons.
+- 🏷 **Product cards** with a discount, "New" or "Hot" badge, star rating, old and new price, **Add** to cart and a wishlist heart.
+- 🔔 **Cart and wishlist counters** in the header, plus an "Added to cart!" toast.
+- 💬 **Customer reviews** section with ratings and avatars.
+- 🌗 **Dark and light mode**, following the system setting and remembered in `localStorage`.
+- ✨ **Scroll animations** with AOS and a back-to-top button.
+- 📱 **Responsive layout** with a hamburger menu on small screens.
 
-### ⭐ Featured Products
-![Featured Products Preview](./images/preview-2.png)
+## 📸 Screenshots
 
----
+### 🖥 Desktop
 
-## 🎯 Purpose
+| Hero | Shop by Category |
+| :---: | :---: |
+| ![Hero](./screenshots/desktop-hero.webp) | ![Shop by Category](./screenshots/desktop-categories.webp) |
 
-This project serves as a comprehensive showcase of modern e-commerce frontend architecture. It demonstrates how to seamlessly blend utility-first CSS, dynamic JavaScript DOM manipulation, and scroll-triggered animations to build an attractive, high-converting, and user-centric digital storefront.
+| Product added to cart | Dark mode |
+| :---: | :---: |
+| ![Product added to cart](./screenshots/desktop-add-to-cart.webp) | ![Dark mode products](./screenshots/desktop-dark-products.webp) |
 
----
+| Customer reviews | Footer and newsletter |
+| :---: | :---: |
+| ![Customer reviews](./screenshots/desktop-testimonials.webp) | ![Footer](./screenshots/desktop-footer.webp) |
 
-## ✨ Key Features
+### 📱 Mobile (390 px)
 
-### 🎨 Modern E-Commerce UI/UX
-- **Premium Layout:** Clean and professional online store layout with glassmorphism elements and gradient highlights.
-- **Dynamic Product Showcase:** Featured products, category grids, and interactive product cards with quick action buttons.
+| Hero | Menu open |
+| :---: | :---: |
+| <img src="./screenshots/mobile-hero.webp" alt="Mobile hero" width="260"> | <img src="./screenshots/mobile-menu.webp" alt="Mobile menu" width="260"> |
 
-### 🛍️ Core Shopping Features
-- **Cart & Wishlist UI:** Real-time adding to cart/wishlist with animated notification pop-ups and counter badges.
-- **Flash Deals:** Engaging promotional sections featuring an active countdown timer for limited-time offers.
-- **Product Badges:** Dynamic tags for new arrivals, discounts (e.g., -20%), and hot items.
+## 🕹 How to Use
 
-### 🌙 Adaptive Theming & Animations
-- **Dark & Light Mode:** Seamless theme switching with system preference detection and local storage memory.
-- **Scroll Animations:** Integrated **AOS (Animate On Scroll)** for smooth, staggered element reveals as you navigate.
-- **Interactive Elements:** Smooth hover effects on buttons, images scaling, and custom CSS pulse animations.
+1. 🏠 Open the page and scroll through the hero, categories and the sale banner.
+2. 🛍 In **Featured Products**, use the ‹ › buttons to see the next four products.
+3. 🛒 Press **Add** on a card: the cart counter goes up and a toast names the product.
+4. ❤️ Press the heart on a card to add it to the wishlist (press again to remove it).
+5. 🌙 Press the moon / sun button in the header to switch the theme.
 
-### 📱 Fully Responsive Design
-- **Mobile-First Approach:** Perfectly optimized for mobile devices, tablets, and large desktop screens.
-- **Hidden Mobile Navigation:** Clean hamburger menu integration for smaller screens.
+The cart, wishlist, search field and "Quick View" are front-end demos: there is no checkout or backend.
 
----
+## 🚀 Getting Started
 
-## 📂 Website Sections
+### 1️⃣ Clone the repository
 
-- **Hero/Home Section** (Promotional banners & quick links)
-- **Top Categories** (Grid showcase)
-- **Flash Sales & Deals** (Countdown timer section)
-- **Featured Products** (Interactive product cards)
-- **Customer Testimonials** (Review and rating cards)
-- **Footer Navigation** (Newsletter, links, and payment methods)
-
----
-
-## ⚙️ Quick Start & Installation 📥
-
-Follow these simple steps to view the project locally:
-
-1. **Clone the Repository:**
 ```bash
-  git clone https://github.com/iqbolshoh/html-ecommerce-website.git
+git clone https://github.com/Iqbolshoh/html-ecommerce-website.git
+cd html-ecommerce-website
 ```
-Navigate to the Directory:
 
-Bash
+### 2️⃣ Run it
+
+Open `index.html` in a browser, or serve the folder with any static server:
+
 ```bash
-  cd html-ecommerce-website
+python3 -m http.server 8000
+# then open http://localhost:8000/
 ```
 
-## 🖥 Technologies Used
+An internet connection is needed: Tailwind CSS, Font Awesome, Google Fonts, AOS and the product photos (Unsplash) load from CDNs.
 
-![HTML5](https://img.shields.io/badge/HTML5-%23E34F26.svg?style=for-the-badge&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-%231572B6.svg?style=for-the-badge&logo=css3&logoColor=white)
-![TailwindCSS](https://img.shields.io/badge/Tailwind_CSS-%2338B2AC.svg?style=for-the-badge&logo=tailwind-css&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-%23F7DF1C.svg?style=for-the-badge&logo=javascript&logoColor=black)
-![AOS Animation](https://img.shields.io/badge/AOS_Animation-000000?style=for-the-badge&logo=greensock&logoColor=white)
-![Font Awesome](https://img.shields.io/badge/Font_Awesome-339AF0?style=for-the-badge&logo=fontawesome&logoColor=white)
+## 🗂 Structure
 
-## 📜 License
+```
+html-ecommerce-website/
+├── index.html          # The whole page: header, hero, categories, sale, products, reviews, footer
+├── assets/
+│   ├── style.css       # Custom styles: product card effects, toast, scrollbar
+│   └── script.js       # Product data, cart / wishlist, paging, theme, menu, countdown
+├── screenshots/        # Pictures used in this README
+├── LICENSE
+└── README.md
+```
 
-This project is open-source and available under the **MIT License**.
+## 🛠 Tech Stack
+
+- 🧱 **HTML5** for the page structure.
+- 🎨 **Tailwind CSS** (Play CDN) with a custom colour and font config, plus a small `style.css`.
+- ⚙️ **Vanilla JavaScript** for products, cart, wishlist, theme and the countdown.
+- ✨ **[AOS](https://michalsnik.github.io/aos/)** for scroll animations.
+- 🔣 **[Font Awesome 6](https://fontawesome.com)** icons and **Poppins / Inter** from Google Fonts.
 
 ## 🤝 Contributing
 
-🎯 Contributions are welcome! If you have suggestions or want to enhance the project, feel free to fork the repository and submit a pull request.
+Contributions are welcome! 💡 A few ideas:
+
+- 🛒 a cart drawer with quantities and a total;
+- 🔍 a working product search and category filter;
+- 👀 a Quick View modal for each product.
+
+1. Fork the repository.
+2. Create a branch: `git checkout -b feature/my-idea`.
+3. Commit, push and open a pull request.
+
+## 📄 License
+
+[MIT](LICENSE) © 2026 Iqbolshoh Ilhomjonov. Product and category photos are from [Unsplash](https://unsplash.com); avatars from [pravatar.cc](https://pravatar.cc).
 
 ## 📬 Connect with Me
 
-💬 I love meeting new people and discussing tech, business, and creative ideas. Let’s connect! You can reach me on these platforms:
+💬 I love meeting new people and discussing tech, business, and creative ideas. Let's connect! You can reach me on these platforms:
 
 <div align="center">
-  <table>
-    <tr>
-      <td>
-        <a href="https://iqbolshoh.uz" target="_blank">
-          <img src="https://img.icons8.com/color/48/domain.png" 
-               height="40" width="40" alt="Website" title="Website" />
-        </a>
-      </td>
-      <td>
-        <a href="mailto:iilhomjonov777@gmail.com" target="_blank">
-          <img src="https://github.com/gayanvoice/github-active-users-monitor/blob/master/public/images/icons/gmail.svg"
-               height="40" width="40" alt="Email" title="Email" />
-        </a>
-      </td>
-      <td>
-        <a href="https://github.com/iqbolshoh" target="_blank">
-          <img src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/github.svg"
-               height="40" width="40" alt="GitHub" title="GitHub" />
-        </a>
-      </td>
-      <td>
-        <a href="https://www.linkedin.com/in/iqbolshoh/" target="_blank">
-          <img src="https://github.com/gayanvoice/github-active-users-monitor/blob/master/public/images/icons/linkedin.svg"
-               height="40" width="40" alt="LinkedIn" title="LinkedIn" />
-        </a>
-      </td>
-      <td>
-        <a href="https://t.me/iqbolshoh_777" target="_blank">
-          <img src="https://github.com/gayanvoice/github-active-users-monitor/blob/master/public/images/icons/telegram.svg"
-               height="40" width="40" alt="Telegram" title="Telegram" />
-        </a>
-      </td>
-      <td>
-        <a href="https://wa.me/998997799333" target="_blank">
-          <img src="https://github.com/gayanvoice/github-active-users-monitor/blob/master/public/images/icons/whatsapp.svg"
-               height="40" width="40" alt="WhatsApp" title="WhatsApp" />
-        </a>
-      </td>
-      <td>
-        <a href="https://instagram.com/iqbolshoh_777" target="_blank">
-          <img src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/instagram.svg"
-               height="40" width="40" alt="Instagram" title="Instagram" />
-        </a>
-      </td>
-      <td>
-        <a href="https://x.com/iqbolshoh_777" target="_blank">
-          <img src="https://img.shields.io/badge/X-000000?style=for-the-badge&logo=x&logoColor=white"
-               height="40" width="40" alt="X" title="X (Twitter)" />
-        </a>
-      </td>
-      <td>
-        <a href="https://www.youtube.com/@Iqbolshoh_777" target="_blank">
-          <img src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/youtube.svg"
-               height="40" width="40" alt="YouTube" title="YouTube" />
-        </a>
-      </td>
-    </tr>
-  </table>
+
+[![Website](https://img.shields.io/badge/Website-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white)](https://iqbolshoh.uz)
+[![Gmail](https://img.shields.io/badge/Gmail-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:iilhomjonov777@gmail.com)
+[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/iqbolshoh)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/iqbolshoh)
+[![Telegram](https://img.shields.io/badge/Telegram-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/+998997799333)
+[![WhatsApp](https://img.shields.io/badge/WhatsApp-25D366?style=for-the-badge&logo=whatsapp&logoColor=white)](https://wa.me/998997799333)
+[![Instagram](https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://instagram.com/iqbolshoh.dev)
+[![X](https://img.shields.io/badge/X-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/iqbolshoh_dev)
+[![YouTube](https://img.shields.io/badge/YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/@iqbolshoh_dev)
+
 </div>
