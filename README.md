@@ -5,7 +5,7 @@
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
 ![License: MIT](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
 
-A modern, responsive **online store front page** built with HTML, Tailwind CSS (CDN) and vanilla JavaScript. It has a hero banner, category tiles, a sale countdown, a product grid with cart and wishlist counters, customer reviews, a newsletter form and a dark mode. No build step and no backend: open `index.html` and it runs.
+A modern, responsive **online store front page** built with HTML, Tailwind CSS (CDN) and vanilla JavaScript. It has a hero banner, category tiles, a sale countdown, a product grid with live search and cart and wishlist counters, prices in so'm, customer reviews, a newsletter form and a dark mode. No build step and no backend: open `index.html` and it runs.
 
 ## 📑 Table of Contents
 
@@ -25,8 +25,10 @@ A modern, responsive **online store front page** built with HTML, Tailwind CSS (
 - 🗂 **Shop by Category:** four photo tiles (Fashion, Electronics, Home Decor, Accessories) with a zoom on hover.
 - ⏰ **Summer Sale banner** with a live days / hours / minutes / seconds countdown.
 - 🛍 **Featured Products:** eight products rendered from a JavaScript array, four at a time, with previous / next buttons.
-- 🏷 **Product cards** with a discount, "New" or "Hot" badge, star rating, old and new price, **Add** to cart and a wishlist heart.
-- 🔔 **Cart and wishlist counters** in the header, plus an "Added to cart!" toast.
+- 🏷 **Product cards** with a "New" or "Hot" badge or a discount badge worked out from the prices, star rating, old and new price in **so'm**, **Add** to cart and a wishlist heart.
+- 🔍 **Live search** by product name or category, from the header (or the mobile menu), with a "No products found" message.
+- 🔔 **Cart and wishlist counters** in the header, kept in `localStorage`, plus an "Added to cart!" toast on every add.
+- 📨 **Newsletter form** that shows a thank-you message without reloading the page.
 - 💬 **Customer reviews** section with ratings and avatars.
 - 🌗 **Dark and light mode**, following the system setting and remembered in `localStorage`.
 - ✨ **Scroll animations** with AOS and a back-to-top button.
@@ -40,19 +42,31 @@ A modern, responsive **online store front page** built with HTML, Tailwind CSS (
 | :---: | :---: |
 | ![Hero](./screenshots/desktop-hero.webp) | ![Shop by Category](./screenshots/desktop-categories.webp) |
 
-| Product added to cart | Dark mode |
+| Summer Sale countdown | Product added to cart |
 | :---: | :---: |
-| ![Product added to cart](./screenshots/desktop-add-to-cart.webp) | ![Dark mode products](./screenshots/desktop-dark-products.webp) |
+| ![Summer Sale countdown](./screenshots/desktop-sale.webp) | ![Product added to cart](./screenshots/desktop-add-to-cart.webp) |
 
-| Customer reviews | Footer and newsletter |
+| Next four products | Dark mode |
 | :---: | :---: |
-| ![Customer reviews](./screenshots/desktop-testimonials.webp) | ![Footer](./screenshots/desktop-footer.webp) |
+| ![Next four products](./screenshots/desktop-next-page.webp) | ![Dark mode products](./screenshots/desktop-dark-products.webp) |
+
+| Search "audio" | Nothing found |
+| :---: | :---: |
+| ![Search results](./screenshots/desktop-search.webp) | ![No products found](./screenshots/desktop-search-empty.webp) |
+
+| Reviews and newsletter subscribed |
+| :---: |
+| ![Reviews and newsletter](./screenshots/desktop-newsletter.webp) |
 
 ### 📱 Mobile (390 px)
 
-| Hero | Menu open |
+| Hero | Menu with search | Sale countdown |
+| :---: | :---: | :---: |
+| <img src="./screenshots/mobile-hero.webp" alt="Mobile hero" width="240"> | <img src="./screenshots/mobile-menu.webp" alt="Mobile menu" width="240"> | <img src="./screenshots/mobile-sale.webp" alt="Mobile sale countdown" width="240"> |
+
+| Added to cart | Search results |
 | :---: | :---: |
-| <img src="./screenshots/mobile-hero.webp" alt="Mobile hero" width="260"> | <img src="./screenshots/mobile-menu.webp" alt="Mobile menu" width="260"> |
+| <img src="./screenshots/mobile-add-to-cart.webp" alt="Mobile added to cart" width="240"> | <img src="./screenshots/mobile-search.webp" alt="Mobile search results" width="240"> |
 
 ## 🕹 How to Use
 
@@ -60,9 +74,10 @@ A modern, responsive **online store front page** built with HTML, Tailwind CSS (
 2. 🛍 In **Featured Products**, use the ‹ › buttons to see the next four products.
 3. 🛒 Press **Add** on a card: the cart counter goes up and a toast names the product.
 4. ❤️ Press the heart on a card to add it to the wishlist (press again to remove it).
-5. 🌙 Press the moon / sun button in the header to switch the theme.
+5. 🔍 Type in the search box (on phones: the 🔍 button): the product grid shows only matching products. Press Enter to jump to them.
+6. 🌙 Press the moon / sun button in the header to switch the theme.
 
-The cart, wishlist, search field and "Quick View" are front-end demos: there is no checkout or backend.
+Cart and wishlist are counters kept in your browser, and "Quick View" is a placeholder: there is no checkout or backend.
 
 ## 🚀 Getting Started
 
@@ -91,7 +106,7 @@ html-ecommerce-website/
 ├── index.html          # The whole page: header, hero, categories, sale, products, reviews, footer
 ├── assets/
 │   ├── style.css       # Custom styles: product card effects, toast, scrollbar
-│   └── script.js       # Product data, cart / wishlist, paging, theme, menu, countdown
+│   └── script.js       # Product data (prices in so'm), search, cart / wishlist, paging, theme, menu, newsletter, countdown
 ├── screenshots/        # Pictures used in this README
 ├── LICENSE
 └── README.md
@@ -101,7 +116,7 @@ html-ecommerce-website/
 
 - 🧱 **HTML5** for the page structure.
 - 🎨 **Tailwind CSS** (Play CDN) with a custom colour and font config, plus a small `style.css`.
-- ⚙️ **Vanilla JavaScript** for products, cart, wishlist, theme and the countdown.
+- ⚙️ **Vanilla JavaScript** for products, search, cart, wishlist, theme and the countdown.
 - ✨ **[AOS](https://michalsnik.github.io/aos/)** for scroll animations.
 - 🔣 **[Font Awesome 6](https://fontawesome.com)** icons and **Poppins / Inter** from Google Fonts.
 
@@ -110,7 +125,7 @@ html-ecommerce-website/
 Contributions are welcome! 💡 A few ideas:
 
 - 🛒 a cart drawer with quantities and a total;
-- 🔍 a working product search and category filter;
+- 🗂 a category filter behind the category tiles;
 - 👀 a Quick View modal for each product.
 
 1. Fork the repository.

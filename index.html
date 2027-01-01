@@ -76,7 +76,7 @@
         class="bg-gradient-to-r from-primary to-primary-dark text-white text-sm text-center py-3 px-4 font-medium relative overflow-hidden">
         <div class="relative z-10 flex items-center justify-center gap-2 flex-wrap">
             <span class="hidden sm:inline">🚀</span>
-            <span>Free shipping on orders over $50 | Use code <strong
+            <span>Free shipping on orders over 640 000 so'm | Use code <strong
                     class="bg-white/20 px-2 py-0.5 rounded">WELCOME20</strong> for 20% off</span>
             <span class="hidden sm:inline">🎉</span>
         </div>
@@ -87,18 +87,18 @@
         class="sticky top-0 z-50 bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl shadow-lg border-b border-slate-200/50 dark:border-slate-800/50 transition-all duration-300">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-20">
-                <div class="flex items-center gap-4">
-                    <button id="mobileMenuBtn"
+                <div class="flex items-center gap-3 sm:gap-4">
+                    <button id="mobileMenuBtn" aria-label="Open menu"
                         class="lg:hidden text-slate-600 dark:text-slate-300 hover:text-primary focus:outline-none transition-colors">
                         <i class="fa-solid fa-bars text-2xl"></i>
                     </button>
-                    <a href="#" class="group flex items-center gap-3">
+                    <a href="#" class="group flex items-center gap-2 sm:gap-3">
                         <div
-                            class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center transform group-hover:rotate-12 transition-transform duration-300">
+                            class="w-9 h-9 sm:w-10 sm:h-10 bg-primary rounded-xl flex items-center justify-center transform group-hover:rotate-12 transition-transform duration-300">
                             <i class="fa-solid fa-bag-shopping text-white text-lg"></i>
                         </div>
                         <span
-                            class="text-2xl md:text-3xl font-bold font-heading bg-gradient-to-r from-primary to-primary-light bg-clip-text text-transparent">
+                            class="text-xl sm:text-2xl md:text-3xl font-bold font-heading bg-gradient-to-r from-primary to-primary-light bg-clip-text text-transparent">
                             ShopNova
                         </span>
                     </a>
@@ -117,36 +117,36 @@
                         class="px-4 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-all duration-200 font-medium text-sm">Contact</a>
                 </nav>
 
-                <div class="flex items-center gap-3 md:gap-5">
+                <div class="flex items-center gap-2 md:gap-5">
                     <div class="hidden md:flex relative group">
-                        <input type="text" placeholder="Search products..."
-                            class="w-56 lg:w-72 pl-10 pr-4 py-2.5 rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:border-primary dark:focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 text-sm transition-all duration-300">
+                        <input type="search" placeholder="Search products..." aria-label="Search products"
+                            class="product-search w-56 lg:w-72 pl-10 pr-4 py-2.5 rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:border-primary dark:focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 text-sm transition-all duration-300">
                         <i
                             class="fa-solid fa-magnifying-glass absolute left-4 top-3.5 text-slate-400 group-focus-within:text-primary transition-colors"></i>
                     </div>
 
-                    <div class="flex items-center gap-2 md:gap-4 text-lg text-slate-600 dark:text-slate-300">
-                        <button
-                            class="md:hidden w-10 h-10 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center transition-colors">
+                    <div class="flex items-center gap-0.5 sm:gap-2 md:gap-4 text-lg text-slate-600 dark:text-slate-300">
+                        <button id="mobileSearchBtn" aria-label="Search products"
+                            class="md:hidden w-9 h-9 sm:w-10 sm:h-10 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center transition-colors">
                             <i class="fa-solid fa-magnifying-glass"></i>
                         </button>
 
-                        <button
-                            class="relative w-10 h-10 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center transition-colors group">
+                        <button aria-label="Wishlist"
+                            class="relative w-9 h-9 sm:w-10 sm:h-10 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center transition-colors group">
                             <i class="fa-regular fa-heart group-hover:text-secondary transition-colors"></i>
                             <span id="wishlistCount"
                                 class="absolute -top-1 -right-1 bg-secondary text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center badge-pulse">0</span>
                         </button>
 
-                        <button id="cartBtn"
-                            class="relative w-10 h-10 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center transition-colors group">
+                        <button id="cartBtn" aria-label="Cart"
+                            class="relative w-9 h-9 sm:w-10 sm:h-10 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center transition-colors group">
                             <i class="fa-solid fa-cart-shopping group-hover:text-primary transition-colors"></i>
                             <span id="cartCount"
                                 class="absolute -top-1 -right-1 bg-primary text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span>
                         </button>
 
-                        <button id="themeToggleBtn"
-                            class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center justify-center transition-all duration-300 hover:shadow-lg">
+                        <button id="themeToggleBtn" aria-label="Switch theme"
+                            class="w-9 h-9 sm:w-10 sm:h-10 flex-shrink-0 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center justify-center transition-all duration-300 hover:shadow-lg">
                             <i id="themeIcon" class="fa-solid fa-moon text-slate-600 dark:text-slate-300 text-sm"></i>
                         </button>
                     </div>
@@ -155,6 +155,11 @@
 
             <div id="mobileMenu"
                 class="lg:hidden hidden border-t border-slate-200 dark:border-slate-800 py-4 space-y-1">
+                <div class="relative md:hidden px-1 pb-2">
+                    <input id="mobileSearch" type="search" placeholder="Search products..." aria-label="Search products"
+                        class="product-search w-full pl-10 pr-4 py-2.5 rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:border-primary focus:outline-none text-sm">
+                    <i class="fa-solid fa-magnifying-glass absolute left-5 top-3.5 text-slate-400"></i>
+                </div>
                 <a href="#home"
                     class="block px-4 py-3 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors font-medium">🏠
                     Home</a>
@@ -226,7 +231,7 @@
                         </a>
                         <a href="#categories"
                             class="group bg-white dark:bg-dark-card border-2 border-slate-200 dark:border-slate-700 hover:border-primary dark:hover:border-primary text-slate-800 dark:text-white font-semibold py-4 px-8 rounded-xl transition-all duration-300 flex items-center gap-2 transform hover:-translate-y-1">
-                            <i class="fa-solid fa-grid-2"></i>
+                            <i class="fa-solid fa-table-cells-large"></i>
                             Categories
                         </a>
                     </div>
@@ -270,7 +275,7 @@
                             </div>
                             <div>
                                 <div class="font-bold text-slate-900 dark:text-white text-sm">Free Delivery</div>
-                                <div class="text-xs text-slate-500">On orders $50+</div>
+                                <div class="text-xs text-slate-500">On orders from 640 000 so'm</div>
                             </div>
                         </div>
                     </div>
@@ -370,10 +375,10 @@
         </div>
     </section>
 
-    <section class="py-12" data-aos="fade-up">
+    <section id="deals" class="py-12 scroll-mt-20" data-aos="fade-up">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div
-                class="relative bg-gradient-to-r from-slate-900 via-primary-dark to-slate-900 rounded-3xl p-10 md:p-16 overflow-hidden shadow-2xl">
+                class="relative bg-gradient-to-r from-slate-900 via-primary-dark to-slate-900 rounded-3xl p-6 sm:p-10 md:p-16 overflow-hidden shadow-2xl">
                 <div class="absolute inset-0 opacity-20">
                     <div class="absolute top-0 right-0 w-96 h-96 bg-primary rounded-full blur-3xl"></div>
                     <div class="absolute bottom-0 left-0 w-96 h-96 bg-secondary rounded-full blur-3xl"></div>
@@ -390,21 +395,21 @@
                             they're gone!</p>
                     </div>
 
-                    <div class="flex gap-4">
-                        <div class="bg-white/10 backdrop-blur-md rounded-2xl p-4 text-center min-w-[80px]">
-                            <span class="block text-3xl font-bold text-white font-heading" id="days">12</span>
+                    <div class="flex gap-2 sm:gap-4">
+                        <div class="bg-white/10 backdrop-blur-md rounded-2xl p-3 sm:p-4 text-center min-w-[60px] sm:min-w-[80px]">
+                            <span class="block text-2xl sm:text-3xl font-bold text-white font-heading" id="days">12</span>
                             <span class="text-xs text-slate-300 uppercase tracking-wider">Days</span>
                         </div>
-                        <div class="bg-white/10 backdrop-blur-md rounded-2xl p-4 text-center min-w-[80px]">
-                            <span class="block text-3xl font-bold text-white font-heading" id="hours">08</span>
+                        <div class="bg-white/10 backdrop-blur-md rounded-2xl p-3 sm:p-4 text-center min-w-[60px] sm:min-w-[80px]">
+                            <span class="block text-2xl sm:text-3xl font-bold text-white font-heading" id="hours">08</span>
                             <span class="text-xs text-slate-300 uppercase tracking-wider">Hours</span>
                         </div>
-                        <div class="bg-white/10 backdrop-blur-md rounded-2xl p-4 text-center min-w-[80px]">
-                            <span class="block text-3xl font-bold text-white font-heading" id="minutes">45</span>
+                        <div class="bg-white/10 backdrop-blur-md rounded-2xl p-3 sm:p-4 text-center min-w-[60px] sm:min-w-[80px]">
+                            <span class="block text-2xl sm:text-3xl font-bold text-white font-heading" id="minutes">45</span>
                             <span class="text-xs text-slate-300 uppercase tracking-wider">Mins</span>
                         </div>
-                        <div class="bg-white/10 backdrop-blur-md rounded-2xl p-4 text-center min-w-[80px]">
-                            <span class="block text-3xl font-bold text-white font-heading" id="seconds">30</span>
+                        <div class="bg-white/10 backdrop-blur-md rounded-2xl p-3 sm:p-4 text-center min-w-[60px] sm:min-w-[80px]">
+                            <span class="block text-2xl sm:text-3xl font-bold text-white font-heading" id="seconds">30</span>
                             <span class="text-xs text-slate-300 uppercase tracking-wider">Secs</span>
                         </div>
                     </div>
@@ -430,12 +435,12 @@
                         Products</h2>
                 </div>
                 <div class="flex gap-3 mt-4 md:mt-0">
-                    <button id="prevProduct"
-                        class="w-12 h-12 rounded-xl border-2 border-slate-300 dark:border-slate-600 flex items-center justify-center hover:bg-primary hover:text-white hover:border-primary transition-all duration-300">
+                    <button id="prevProduct" aria-label="Previous products"
+                        class="disabled:opacity-40 disabled:pointer-events-none w-12 h-12 rounded-xl border-2 border-slate-300 dark:border-slate-600 flex items-center justify-center hover:bg-primary hover:text-white hover:border-primary transition-all duration-300">
                         <i class="fa-solid fa-chevron-left"></i>
                     </button>
-                    <button id="nextProduct"
-                        class="w-12 h-12 rounded-xl border-2 border-slate-300 dark:border-slate-600 flex items-center justify-center hover:bg-primary hover:text-white hover:border-primary transition-all duration-300">
+                    <button id="nextProduct" aria-label="Next products"
+                        class="disabled:opacity-40 disabled:pointer-events-none w-12 h-12 rounded-xl border-2 border-slate-300 dark:border-slate-600 flex items-center justify-center hover:bg-primary hover:text-white hover:border-primary transition-all duration-300">
                         <i class="fa-solid fa-chevron-right"></i>
                     </button>
                 </div>
@@ -454,7 +459,7 @@
         </div>
     </section>
 
-    <section id="deals" class="py-20 bg-white dark:bg-slate-900 transition-colors">
+    <section id="reviews" class="py-20 bg-white dark:bg-slate-900 transition-colors">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-16" data-aos="fade-up">
                 <span
@@ -597,15 +602,16 @@
                 <div>
                     <h4 class="text-lg font-bold mb-6 font-heading">Newsletter</h4>
                     <p class="text-slate-400 mb-4 text-sm">Subscribe for exclusive deals and updates.</p>
-                    <form class="space-y-3">
+                    <form id="newsletterForm" class="space-y-3">
                         <div class="relative">
-                            <input type="email" placeholder="Your email" required
+                            <input type="email" placeholder="Your email" aria-label="Your email" required
                                 class="w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded-xl focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 text-sm transition-all">
                         </div>
                         <button type="submit"
                             class="w-full bg-primary hover:bg-primary-dark text-white font-semibold py-3 rounded-xl transition-all duration-300 hover:shadow-lg">
                             Subscribe
                         </button>
+                        <p id="newsletterMessage" class="hidden text-sm text-green-400" role="status"></p>
                     </form>
                 </div>
             </div>
@@ -622,8 +628,8 @@
         </div>
     </footer>
 
-    <div id="cartNotification"
-        class="fixed top-24 right-6 bg-white dark:bg-dark-card border border-slate-200 dark:border-slate-700 rounded-2xl shadow-2xl p-4 z-50 transform translate-x-full transition-transform duration-300 flex items-center gap-4 min-w-[320px]">
+    <div id="cartNotification" role="status" aria-live="polite"
+        class="cart-toast fixed top-24 right-4 sm:right-6 bg-white dark:bg-dark-card border border-slate-200 dark:border-slate-700 rounded-2xl shadow-2xl p-4 z-50 flex items-center gap-4 w-[calc(100vw-2rem)] max-w-[320px] sm:w-auto sm:min-w-[320px]">
         <div
             class="w-10 h-10 bg-green-100 dark:bg-green-900/30 rounded-full flex items-center justify-center flex-shrink-0">
             <i class="fa-solid fa-check text-green-600 dark:text-green-400"></i>
@@ -632,14 +638,14 @@
             <p class="font-semibold text-slate-900 dark:text-white text-sm">Added to cart!</p>
             <p class="text-xs text-slate-500 dark:text-slate-400" id="notificationProduct"></p>
         </div>
-        <button onclick="this.parentElement.classList.add('translate-x-full')"
+        <button id="closeNotification" aria-label="Close"
             class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
             <i class="fa-solid fa-xmark"></i>
         </button>
     </div>
 
-    <button id="backToTopBtn"
-        class="fixed bottom-8 right-8 bg-primary hover:bg-primary-dark text-white w-14 h-14 rounded-2xl shadow-2xl hover:shadow-primary/30 transition-all duration-300 flex items-center justify-center opacity-0 invisible translate-y-4 z-50 transform hover:scale-110">
+    <button id="backToTopBtn" aria-label="Back to top"
+        class="fixed bottom-6 right-4 sm:bottom-8 sm:right-8 bg-primary hover:bg-primary-dark text-white w-14 h-14 rounded-2xl shadow-2xl hover:shadow-primary/30 transition-all duration-300 flex items-center justify-center opacity-0 invisible translate-y-4 z-50 transform hover:scale-110">
         <i class="fa-solid fa-arrow-up text-lg"></i>
     </button>
 
