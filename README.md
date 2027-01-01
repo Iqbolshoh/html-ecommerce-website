@@ -5,7 +5,7 @@
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
 ![License: MIT](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
 
-A modern, responsive **online store front page** built with HTML, Tailwind CSS (CDN) and vanilla JavaScript. It has a hero banner, category tiles, a sale countdown, a product grid with live search and cart and wishlist counters, prices in so'm, customer reviews, a newsletter form and a dark mode. No build step and no backend: open `index.html` and it runs.
+A modern, responsive **online store front page** built with HTML, Tailwind CSS (CDN) and vanilla JavaScript. It has a hero banner, category tiles, a sale countdown, a product grid with live search and cart and wishlist counters, prices in söm, customer reviews, a newsletter form and a dark mode. No build step and no backend: open `index.html` and it runs.
 
 ## 📑 Table of Contents
 
@@ -25,7 +25,7 @@ A modern, responsive **online store front page** built with HTML, Tailwind CSS (
 - 🗂 **Shop by Category:** four photo tiles (Fashion, Electronics, Home Decor, Accessories) with a zoom on hover.
 - ⏰ **Summer Sale banner** with a live days / hours / minutes / seconds countdown.
 - 🛍 **Featured Products:** eight products rendered from a JavaScript array, four at a time, with previous / next buttons.
-- 🏷 **Product cards** with a "New" or "Hot" badge or a discount badge worked out from the prices, star rating, old and new price in **so'm**, **Add** to cart and a wishlist heart.
+- 🏷 **Product cards** with a "New" or "Hot" badge or a discount badge worked out from the prices, star rating, old and new price in **söm**, **Add** to cart and a wishlist heart.
 - 🔍 **Live search** by product name or category, from the header (or the mobile menu), with a "No products found" message.
 - 🔔 **Cart and wishlist counters** in the header, kept in `localStorage`, plus an "Added to cart!" toast on every add.
 - 📨 **Newsletter form** that shows a thank-you message without reloading the page.
@@ -106,7 +106,7 @@ html-ecommerce-website/
 ├── index.html          # The whole page: header, hero, categories, sale, products, reviews, footer
 ├── assets/
 │   ├── style.css       # Custom styles: product card effects, toast, scrollbar
-│   └── script.js       # Product data (prices in so'm), search, cart / wishlist, paging, theme, menu, newsletter, countdown
+│   └── script.js       # Product data (prices in söm), search, cart / wishlist, paging, theme, menu, newsletter, countdown
 ├── screenshots/        # Pictures used in this README
 ├── LICENSE
 └── README.md

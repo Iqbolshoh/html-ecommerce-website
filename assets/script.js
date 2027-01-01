@@ -97,9 +97,9 @@ const products = [
     },
 ];
 
-// Prices are whole so'm
+// Prices are whole söm
 function formatPrice(amount) {
-    return String(amount).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + " so'm";
+    return String(amount).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + " söm";
 }
 
 // Discount badge text follows the real prices
